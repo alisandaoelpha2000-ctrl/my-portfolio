@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elpha | GHL Specialist for Marketing Agencies</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0D0D0D;
+    --white: #FAFAF7;
+    --green: #1A5C45;
+    --green-mid: #2D7A5F;
+    --green-light: #E8F2EE;
+    --green-accent: #4CAF82;
+    --sand: #F0EDE6;
+    --sand-dark: #D9D4C7;
+    --text-muted: #6B6B65;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand-dark);
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.4rem; color: var(--green); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--white);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.6rem 1.4rem; border-radius: 2px; text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-mid); }
+
+  /* SECTIONS */
+  section { min-height: 100vh; }
+
+  /* ── PAGE 1: HERO ── */
+  #hero {
+    background: var(--black);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, #fff 40px, #fff 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, #fff 40px, #fff 41px);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--green-accent); }
+  .hero-headline {
+    font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1; color: var(--white); margin-bottom: 2rem;
+  }
+  .hero-headline em { font-style: italic; color: var(--green-accent); }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.75; color: #9E9E96; margin-bottom: 2.5rem; max-width: 480px;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--green-accent); color: var(--black);
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 1rem 2rem; border-radius: 2px; text-decoration: none; transition: all 0.2s;
+  }
+  .hero-cta:hover { background: #5DC994; transform: translateY(-1px); }
+  .hero-cta-arrow { font-size: 1rem; }
+  .hero-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 1rem;
+    position: relative; z-index: 1;
+  }
+  .hero-tag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; max-width: 380px; }
+  .hero-tag {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem 1.25rem; border-radius: 4px;
+  }
+  .hero-tag-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-accent); margin-bottom: 0.35rem; }
+  .hero-tag-value { font-size: 0.9rem; color: var(--white); font-weight: 400; }
+  .hero-badge {
+    background: var(--green); padding: 1rem 1.5rem; border-radius: 4px;
+    width: 100%; max-width: 380px; text-align: center;
+  }
+  .hero-badge-text { font-size: 0.9rem; color: var(--white); line-height: 1.5; }
+  .hero-badge-text strong { color: var(--green-accent); }
+
+  /* ── PAGE 2: WHY ME ── */
+  #why {
+    background: var(--sand);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem;
+  }
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--green); }
+  .section-headline { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 4rem; max-width: 600px; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .why-card {
+    background: var(--white); padding: 2.5rem 2rem;
+    border-radius: 4px; border-top: 3px solid var(--green);
+    position: relative;
+  }
+  .why-number {
+    font-family: var(--serif); font-size: 3.5rem; color: var(--sand-dark);
+    line-height: 1; margin-bottom: 1.5rem;
+  }
+  .why-title { font-size: 1.05rem; font-weight: 600; color: var(--black); margin-bottom: 0.75rem; }
+  .why-desc { font-size: 0.92rem; line-height: 1.7; color: var(--text-muted); }
+
+  /* ── PAGE 3: TRANSFORMATION ── */
+  #transform {
+    background: var(--white);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem;
+  }
+  .transform-intro { font-size: 1rem; line-height: 1.75; color: var(--text-muted); max-width: 620px; margin-bottom: 3.5rem; }
+  .transform-table { width: 100%; border-collapse: collapse; }
+  .transform-table thead tr { border-bottom: 2px solid var(--black); }
+  .transform-table th {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0 1.5rem 1rem 0; text-align: left; color: var(--text-muted);
+  }
+  .transform-table th.col-after { color: var(--green); }
+  .transform-table td {
+    padding: 1.5rem 1.5rem 1.5rem 0; font-size: 0.95rem; line-height: 1.6;
+    border-bottom: 1px solid var(--sand-dark); vertical-align: top;
+  }
+  .transform-table td.col-before { color: var(--text-muted); }
+  .transform-table td.col-after { color: var(--green); font-weight: 500; }
+  .transform-table td.col-arrow { color: var(--sand-dark); font-size: 1.2rem; padding-right: 1.5rem; width: 40px; }
+  .transform-table tr:last-child td { border-bottom: none; }
+
+  /* ── PAGE 4: SERVICES ── */
+  #services {
+    background: var(--black);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem;
+  }
+  #services .section-eyebrow { color: var(--green-accent); }
+  #services .section-eyebrow::before { background: var(--green-accent); }
+  #services .section-headline { color: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2rem; border-radius: 4px; transition: border-color 0.2s;
+  }
+  .service-card:hover { border-color: var(--green-accent); }
+  .service-icon { font-size: 1.5rem; margin-bottom: 1.25rem; }
+  .service-title { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
+  .service-desc { font-size: 0.85rem; line-height: 1.7; color: #9E9E96; }
+
+  /* ── PAGE 5: PRICING ── */
+  #pricing {
+    background: var(--sand);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem;
+  }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
+  .pricing-card {
+    background: var(--white); border-radius: 4px;
+    padding: 2.5rem 2rem; border: 1px solid var(--sand-dark); position: relative;
+  }
+  .pricing-card.featured {
+    background: var(--green); border-color: var(--green);
+    transform: translateY(-8px);
+  }
+  .pricing-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--green-accent); color: var(--black);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 1rem; border-radius: 2px;
+  }
+  .pricing-tier { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .pricing-card.featured .pricing-tier { color: rgba(255,255,255,0.6); }
+  .pricing-name { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.35rem; }
+  .pricing-card.featured .pricing-name { color: var(--white); }
+  .pricing-price { font-size: 2rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .pricing-card.featured .pricing-price { color: var(--white); }
+  .pricing-period { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .pricing-card.featured .pricing-period { color: rgba(255,255,255,0.6); }
+  .pricing-divider { height: 1px; background: var(--sand-dark); margin-bottom: 1.5rem; }
+  .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.2); }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+  .pricing-features li { font-size: 0.88rem; line-height: 1.5; display: flex; gap: 0.75rem; align-items: flex-start; }
+  .pricing-features li::before { content: '✓'; color: var(--green-accent); font-weight: 700; flex-shrink: 0; }
+  .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.85); }
+  .pricing-card.featured .pricing-features li::before { color: var(--green-accent); }
+  .pricing-btn {
+    display: block; text-align: center; text-decoration: none;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.85rem; border-radius: 2px; transition: all 0.2s;
+    background: var(--sand); color: var(--green); border: 1px solid var(--sand-dark);
+  }
+  .pricing-btn:hover { background: var(--green); color: var(--white); border-color: var(--green); }
+  .pricing-card.featured .pricing-btn { background: var(--green-accent); color: var(--black); border-color: transparent; }
+  .pricing-card.featured .pricing-btn:hover { background: #5DC994; }
+  .pricing-note { margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+
+  /* ── PAGES 6-10: WORK ── */
+  #work {
+    background: var(--white);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem;
+  }
+  .work-overview { margin-bottom: 4rem; }
+  .work-overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+  .work-stat {
+    background: var(--sand); padding: 1.75rem 1.5rem; border-radius: 4px; text-align: center;
+  }
+  .work-stat-num { font-family: var(--serif); font-size: 2.5rem; color: var(--green); margin-bottom: 0.35rem; }
+  .work-stat-label { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; }
+
+  .work-section { margin-bottom: 4rem; }
+  .work-section-title {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 1.5rem; padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--sand-dark);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .work-section-title::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--green); }
+
+  .screenshot-placeholder {
+    background: var(--sand); border: 1px dashed var(--sand-dark);
+    border-radius: 4px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.75rem;
+    min-height: 260px; text-align: center; padding: 2rem;
+  }
+  .screenshot-placeholder-icon { font-size: 2rem; opacity: 0.4; }
+  .screenshot-placeholder-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+  .screenshot-placeholder-sub { font-size: 0.75rem; color: var(--sand-dark); }
+
+  .work-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .work-three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+
+  .flowchart-demo {
+    background: var(--black); border-radius: 4px; padding: 2rem; position: relative; overflow: hidden;
+  }
+  .flowchart-bg { position: absolute; inset: 0; opacity: 0.03; background-image: repeating-linear-gradient(0deg, transparent, transparent 30px, #fff 30px, #fff 31px), repeating-linear-gradient(90deg, transparent, transparent 30px, #fff 30px, #fff 31px); }
+  .flowchart-nodes { display: flex; flex-direction: column; align-items: center; gap: 0; position: relative; z-index: 1; }
+  .fc-row { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; }
+  .fc-node {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px; padding: 0.6rem 1rem; font-size: 0.75rem; color: #ccc;
+    text-align: center; min-width: 120px; white-space: nowrap;
+  }
+  .fc-node.start { background: var(--green); border-color: var(--green); color: white; font-weight: 600; }
+  .fc-node.accent { background: rgba(76,175,130,0.15); border-color: var(--green-accent); color: var(--green-accent); }
+  .fc-node.end { background: rgba(255,255,255,0.12); color: white; font-weight: 600; }
+  .fc-arrow { color: var(--green-accent); font-size: 1rem; flex-shrink: 0; }
+  .fc-down { display: flex; justify-content: center; padding: 0.35rem 0; color: var(--green-accent); font-size: 0.9rem; }
+  .fc-branch { display: flex; gap: 1rem; justify-content: center; }
+  .fc-branch-item { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  /* ── PAGE 11: TOOLS ── */
+  #tools {
+    background: var(--sand);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem;
+  }
+  .tools-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .tool-chip {
+    background: var(--white); border: 1px solid var(--sand-dark);
+    border-radius: 3px; padding: 0.85rem 1rem; font-size: 0.83rem; font-weight: 500;
+    color: var(--black); text-align: center; transition: all 0.15s;
+  }
+  .tool-chip:hover { border-color: var(--green); color: var(--green); }
+  .tool-chip.highlight { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 600; }
+
+  /* ── PAGE 12: ABOUT ── */
+  #about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 8rem 3rem; gap: 5rem;
+  }
+  .about-photo-area {
+    position: relative;
+  }
+  .about-photo-frame {
+    width: 100%; aspect-ratio: 3/4; background: var(--sand);
+    border-radius: 4px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-photo-placeholder { font-size: 4rem; opacity: 0.2; }
+  .about-photo-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--green); color: white;
+    font-size: 0.78rem; padding: 0.75rem 1rem; text-align: center;
+  }
+  .about-photo-note {
+    font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem; text-align: center;
+    font-style: italic;
+  }
+  .about-tag {
+    position: absolute; top: 1.5rem; right: -1rem;
+    background: var(--black); color: var(--white);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.5rem 1rem; border-radius: 2px;
+  }
+  .about-content {}
+  .about-name { font-family: var(--serif); font-size: 2.5rem; margin-bottom: 0.25rem; }
+  .about-role { font-size: 0.85rem; font-weight: 500; color: var(--green); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2rem; }
+  .about-bio p { font-size: 0.97rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .about-bio strong { color: var(--black); font-weight: 500; }
+  .about-timezone {
+    margin-top: 2rem; padding: 1.25rem 1.5rem;
+    background: var(--green-light); border-left: 3px solid var(--green); border-radius: 0 4px 4px 0;
+  }
+  .about-timezone-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 0.35rem; }
+  .about-timezone-text { font-size: 0.9rem; color: var(--black); font-weight: 500; }
+
+  /* ── PAGE 13: TESTIMONIALS ── */
+  #testimonials {
+    background: var(--black);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem;
+  }
+  #testimonials .section-eyebrow { color: var(--green-accent); }
+  #testimonials .section-eyebrow::before { background: var(--green-accent); }
+  #testimonials .section-headline { color: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testimonial-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    padding: 2rem; border-radius: 4px;
+  }
+  .testimonial-stars { color: var(--green-accent); font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
+  .testimonial-quote { font-size: 0.93rem; line-height: 1.75; color: #C8C8C0; margin-bottom: 1.5rem; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testimonial-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--green); display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .testimonial-name { font-size: 0.88rem; font-weight: 600; color: white; }
+  .testimonial-role { font-size: 0.78rem; color: #9E9E96; }
+  .testimonials-note { margin-top: 2rem; text-align: center; font-size: 0.82rem; color: #6B6B65; font-style: italic; }
+
+  /* ── PAGE 14: CONTACT ── */
+  #contact {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 8rem 3rem; gap: 5rem;
+  }
+  .contact-left {}
+  .contact-headline { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; margin-bottom: 1.5rem; }
+  .contact-sub { font-size: 1rem; line-height: 1.75; color: var(--text-muted); margin-bottom: 3rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-item-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--green-light); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .contact-item-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }
+  .contact-item-value { font-size: 0.95rem; font-weight: 500; color: var(--black); }
+  .contact-right {}
+  .contact-card {
+    background: var(--black); border-radius: 4px; padding: 3rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .contact-card-title { font-family: var(--serif); font-size: 1.6rem; color: var(--white); margin-bottom: 0.25rem; }
+  .contact-card-sub { font-size: 0.88rem; color: #9E9E96; line-height: 1.6; }
+  .contact-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .contact-field label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B65; }
+  .contact-field input, .contact-field select, .contact-field textarea {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px; padding: 0.75rem 1rem; font-size: 0.9rem; color: white;
+    font-family: var(--sans); outline: none; transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .contact-field input:focus, .contact-field select:focus, .contact-field textarea:focus { border-color: var(--green-accent); }
+  .contact-field select option { background: #222; }
+  .contact-submit {
+    background: var(--green-accent); color: var(--black);
+    border: none; padding: 1rem; border-radius: 2px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: var(--sans); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .contact-submit:hover { background: #5DC994; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo { font-family: var(--serif); font-size: 1.2rem; color: var(--green-accent); }
+  .footer-text { font-size: 0.78rem; color: #6B6B65; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.78rem; color: #6B6B65; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green-accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .animate { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Elpha</div>
+  <div class="nav-links">
+    <a href="#why">Why Me</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#work">Portfolio</a>
+    <a href="#about">About</a>
+  </div>
+  <a href="#contact" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- PAGE 1: HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-eyebrow animate">GHL Specialist · Agency Partner</div>
+    <h1 class="hero-headline animate delay-1">
+      The GHL person your<br>agency has been<br><em>looking for.</em>
+    </h1>
+    <p class="hero-sub animate delay-2">
+      I work as a <strong>long-term delivery partner</strong> for marketing agencies — building, managing, and maintaining GoHighLevel systems for your clients while your team stays focused on growth.<br><br>
+      Available across <strong>US, UK, and Australian timezones</strong> — no delays, no gaps.
+    </p>
+    <a href="#contact" class="hero-cta animate delay-3">Schedule a Discovery Call <span class="hero-cta-arrow">→</span></a>
+  </div>
+  <div class="hero-right animate delay-2">
+    <div class="hero-tag-grid">
+      <div class="hero-tag">
+        <div class="hero-tag-label">Specialty</div>
+        <div class="hero-tag-value">GoHighLevel</div>
+      </div>
+      <div class="hero-tag">
+        <div class="hero-tag-label">Engagement</div>
+        <div class="hero-tag-value">Long-term</div>
+      </div>
+      <div class="hero-tag">
+        <div class="hero-tag-label">Timezones</div>
+        <div class="hero-tag-value">US · UK · AU</div>
+      </div>
+      <div class="hero-tag">
+        <div class="hero-tag-label">Focus</div>
+        <div class="hero-tag-value">Agency Delivery</div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-text">
+        Trusted by agencies to deliver <strong>clean GHL builds</strong> — on time, every time — without pulling the core team away from revenue.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2: WHY ME -->
+<section id="why">
+  <div class="section-eyebrow">Why work with me</div>
+  <h2 class="section-headline">A delivery partner your agency can actually rely on.</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-number">01</div>
+      <div class="why-title">Reliable Partner</div>
+      <p class="why-desc">You don't have to chase me for updates — I take full ownership from start to finish, ensuring every automation, funnel, and CRM build runs exactly as planned.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-number">02</div>
+      <div class="why-title">Detail-Oriented</div>
+      <p class="why-desc">From mapping funnels to perfecting follow-up sequences, I make sure no lead or opportunity slips through the cracks — so your clients stay impressed and your agency stays trusted.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-number">03</div>
+      <div class="why-title">Strategic Thinker</div>
+      <p class="why-desc">I don't just "set up" automations — I design systems that align with your clients' business goals and improve their conversion flow from first touch to close.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3: TRANSFORMATION -->
+<section id="transform">
+  <div class="section-eyebrow">The shift your clients will feel</div>
+  <h2 class="section-headline">From manual chaos to automated clarity.</h2>
+  <p class="transform-intro">Your clients are juggling too many tools, losing leads, and burning time on tasks that should run automatically. Here's what changes when your agency delivers a proper GHL system through me:</p>
+  <table class="transform-table">
+    <thead>
+      <tr>
+        <th>Before</th>
+        <th class="col-arrow"></th>
+        <th class="col-after">After</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-before">Manually sending DMs, follow-ups, and reminders every day</td>
+        <td class="col-arrow">→</td>
+        <td class="col-after">A fully automated system that follows up instantly, nurtures leads, and books calls while they sleep</td>
+      </tr>
+      <tr>
+        <td class="col-before">Confused about where to start with automation</td>
+        <td class="col-arrow">→</td>
+        <td class="col-after">A simple, clear system that brings in leads and follows up automatically — without tech overwhelm</td>
+      </tr>
+      <tr>
+        <td class="col-before">Losing track of leads scattered across different platforms</td>
+        <td class="col-arrow">→</td>
+        <td class="col-after">A centralized CRM and pipeline where they can see exactly where every lead stands at a glance</td>
+      </tr>
+      <tr>
+        <td class="col-before">Wasting time switching between Calendly, Google Sheets, and email</td>
+        <td class="col-arrow">→</td>
+        <td class="col-after">A unified GHL setup that syncs appointments, reminders, and communications automatically</td>
+      </tr>
+      <tr>
+        <td class="col-before">Struggling to keep clients engaged after they sign up</td>
+        <td class="col-arrow">→</td>
+        <td class="col-after">A centralized community hub that boosts interaction, participation, and long-term retention</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PAGE 4: SERVICES -->
+<section id="services">
+  <div class="section-eyebrow">What I deliver</div>
+  <h2 class="section-headline" style="margin-bottom:3rem;">Full-service GHL delivery for your agency clients.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <div class="service-title">Sub-Account Setup & White-Label Management</div>
+      <p class="service-desc">I configure GHL sub-accounts to match each client's brand and workflow — no generic setups, no half-finished builds delivered to your agency.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📐</div>
+      <div class="service-title">Offer Mapping & Client Journey Design</div>
+      <p class="service-desc">1:1 strategy session to map your client's entire experience from first contact to completion — so every touchpoint is intentional and nothing gets missed.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-title">VSL Funnel Builds</div>
+      <p class="service-desc">Full funnel builds inside GHL — landing pages, opt-in flows, VSL pages, and offer sequences — ready to launch and convert.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-title">CRM, Pipeline & Contact Management</div>
+      <p class="service-desc">Clean pipelines and organized CRMs so your clients always know exactly where each lead and customer stands in their journey.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <div class="service-title">Automation & Workflow Builds</div>
+      <p class="service-desc">Lead nurture, onboarding, appointment reminders, abandoned cart email/SMS, no-show follow-ups — end-to-end automation across the entire client journey.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📅</div>
+      <div class="service-title">Appointment Booking Systems</div>
+      <p class="service-desc">Calendar setup, confirmation flows, and no-show automations that reduce friction for your clients' prospects and cut cancellation rates.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <div class="service-title">Courses, Memberships & Community Setup</div>
+      <p class="service-desc">GHL-based course portals, memberships, and community spaces with automated access, drip content, and engagement flows.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <div class="service-title">Forms, Surveys & Quizzes with Logic</div>
+      <p class="service-desc">Intelligent intake forms and lead qualification tools that segment contacts automatically and filter only qualified prospects through to your clients.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-title">Ongoing Account Maintenance & Support</div>
+      <p class="service-desc">Monitoring automations, troubleshooting issues, and updating systems as client needs evolve — so your team never gets pulled into support tickets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: PRICING -->
+<section id="pricing">
+  <div class="section-eyebrow">Engagement options</div>
+  <h2 class="section-headline">Simple, transparent pricing for agencies.</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier">Starter</div>
+      <div class="pricing-name">Project-Based</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-period">per project · one-time</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Single GHL build or setup</li>
+        <li>1 sub-account configuration</li>
+        <li>Funnel or automation build</li>
+        <li>Handoff documentation</li>
+        <li>7-day post-launch support</li>
+      </ul>
+      <a href="#contact" class="pricing-btn">Get a Quote</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="pricing-tier">Growth</div>
+      <div class="pricing-name">Monthly Retainer</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-period">per month · ongoing</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Dedicated GHL delivery support</li>
+        <li>Multiple client sub-accounts</li>
+        <li>Ongoing builds & automations</li>
+        <li>Priority turnaround</li>
+        <li>Weekly progress updates</li>
+        <li>US, UK & AU timezone availability</li>
+      </ul>
+      <a href="#contact" class="pricing-btn">Let's Talk</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Scale</div>
+      <div class="pricing-name">White-Label Partner</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-period">per month · fully embedded</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Full white-label delivery</li>
+        <li>Unlimited sub-accounts</li>
+        <li>Client communication support</li>
+        <li>SLA-backed turnarounds</li>
+        <li>Dedicated Slack/comms channel</li>
+        <li>Quarterly strategy reviews</li>
+      </ul>
+      <a href="#contact" class="pricing-btn">Get a Quote</a>
+    </div>
+  </div>
+  <p class="pricing-note">All pricing is customized based on your agency's volume and needs. Book a call to discuss what works best for your team.</p>
+</section>
+
+<!-- PAGES 6–10: WORK / PORTFOLIO -->
+<section id="work">
+  <!-- Page 6: Overview -->
+  <div class="work-overview">
+    <div class="section-eyebrow">Sample work</div>
+    <h2 class="section-headline" style="margin-bottom:1.5rem;">Built in GHL. Delivered for agencies.</h2>
+    <p style="font-size:0.95rem;color:var(--text-muted);max-width:600px;line-height:1.75;margin-bottom:2.5rem;">
+      Below are examples of the systems I build and manage for agency clients — from process maps and funnel builds to pipelines, communities, and booking systems.
+    </p>
+    <div class="work-overview-grid">
+      <div class="work-stat">
+        <div class="work-stat-num">50+</div>
+        <div class="work-stat-label">Automations built</div>
+      </div>
+      <div class="work-stat">
+        <div class="work-stat-num">20+</div>
+        <div class="work-stat-label">Funnels delivered</div>
+      </div>
+      <div class="work-stat">
+        <div class="work-stat-num">100%</div>
+        <div class="work-stat-label">On-time delivery</div>
+      </div>
+      <div class="work-stat">
+        <div class="work-stat-num">3</div>
+        <div class="work-stat-label">Timezones covered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 7: Process Map / Flowchart -->
+  <div class="work-section">
+    <div class="work-section-title">Process Map & Flowchart Building</div>
+    <div class="flowchart-demo">
+      <div class="flowchart-bg"></div>
+      <div class="flowchart-nodes">
+        <div class="fc-row"><div class="fc-node start">Lead Opt-In</div></div>
+        <div class="fc-down">↓</div>
+        <div class="fc-row"><div class="fc-node accent">Tag Applied → Workflow Triggered</div></div>
+        <div class="fc-down">↓</div>
+        <div class="fc-row">
+          <div class="fc-node">Send Welcome Email</div>
+          <div class="fc-arrow">+</div>
+          <div class="fc-node">Add to Pipeline Stage</div>
+          <div class="fc-arrow">+</div>
+          <div class="fc-node">Send SMS Reminder</div>
+        </div>
+        <div class="fc-down">↓</div>
+        <div class="fc-row">
+          <div class="fc-branch">
+            <div class="fc-branch-item">
+              <div class="fc-node accent">Booked Call?</div>
+              <div class="fc-down">↓</div>
+              <div class="fc-node">Confirmation + Reminder Sequence</div>
+            </div>
+            <div style="display:flex;align-items:center;color:#444;padding:0 0.5rem;">|</div>
+            <div class="fc-branch-item">
+              <div class="fc-node">No Response</div>
+              <div class="fc-down">↓</div>
+              <div class="fc-node">Follow-Up Sequence (Day 2, 4, 7)</div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-down">↓</div>
+        <div class="fc-row"><div class="fc-node end">Client Onboarded ✓</div></div>
+      </div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem;font-style:italic;">Sample client journey flowchart — every system I build starts with a clear map like this.</p>
+  </div>
+
+  <!-- Page 8: VSL Funnel + Workflows -->
+  <div class="work-section">
+    <div class="work-section-title">VSL Funnel Builds & Automated Workflow Sequences</div>
+    <div class="work-two-col">
+      <div>
+        <div class="screenshot-placeholder">
+          <div class="screenshot-placeholder-icon">🖥️</div>
+          <div class="screenshot-placeholder-text">VSL Funnel Screenshot<br><span style="font-size:0.8rem;color:var(--sand-dark);">Replace with actual GHL funnel screenshot</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">VSL funnel: landing page → opt-in → offer page → booking</p>
+      </div>
+      <div>
+        <div class="screenshot-placeholder">
+          <div class="screenshot-placeholder-icon">⚡</div>
+          <div class="screenshot-placeholder-text">Workflow Automation Screenshot<br><span style="font-size:0.8rem;color:var(--sand-dark);">Replace with actual GHL workflow screenshot</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Automated follow-up sequence with conditional logic and SMS/email triggers</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 9: Pipeline + Course/Community -->
+  <div class="work-section">
+    <div class="work-section-title">Pipeline Setup & Course / Membership / Community Management</div>
+    <div class="work-two-col">
+      <div>
+        <div class="screenshot-placeholder">
+          <div class="screenshot-placeholder-icon">📊</div>
+          <div class="screenshot-placeholder-text">Pipeline / Opportunities Screenshot<br><span style="font-size:0.8rem;color:var(--sand-dark);">Replace with actual GHL pipeline screenshot</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Custom pipeline stages mapped to client's sales process</p>
+      </div>
+      <div>
+        <div class="screenshot-placeholder">
+          <div class="screenshot-placeholder-icon">🎓</div>
+          <div class="screenshot-placeholder-text">Course & Community Screenshot<br><span style="font-size:0.8rem;color:var(--sand-dark);">Replace with actual GHL course/community screenshot</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Course portal with automated access, drip content, and community space</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 10: Forms, Email, Calendar -->
+  <div class="work-section">
+    <div class="work-section-title">Surveys, Forms, Email Templates & Calendar Booking Systems</div>
+    <div class="work-three-col">
+      <div>
+        <div class="screenshot-placeholder" style="min-height:200px;">
+          <div class="screenshot-placeholder-icon">📝</div>
+          <div class="screenshot-placeholder-text">Survey / Form / Quiz<br><span style="font-size:0.75rem;color:var(--sand-dark);">With qualification logic</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Lead qualification form with conditional branching</p>
+      </div>
+      <div>
+        <div class="screenshot-placeholder" style="min-height:200px;">
+          <div class="screenshot-placeholder-icon">✉️</div>
+          <div class="screenshot-placeholder-text">Email Template Sample<br><span style="font-size:0.75rem;color:var(--sand-dark);">Branded & automated</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Custom-branded email templates for nurture sequences</p>
+      </div>
+      <div>
+        <div class="screenshot-placeholder" style="min-height:200px;">
+          <div class="screenshot-placeholder-icon">📅</div>
+          <div class="screenshot-placeholder-text">Calendar Booking System<br><span style="font-size:0.75rem;color:var(--sand-dark);">With no-show automation</span></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Booking page with automated reminders and no-show follow-up</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 11: TOOLS -->
+<section id="tools">
+  <div class="section-eyebrow">Tech stack</div>
+  <h2 class="section-headline">Tools & platforms I work with.</h2>
+  <div class="tools-grid">
+    <div class="tool-chip highlight">GoHighLevel</div>
+    <div class="tool-chip highlight">GHL Workflows</div>
+    <div class="tool-chip highlight">GHL Funnels</div>
+    <div class="tool-chip highlight">GHL Pipelines</div>
+    <div class="tool-chip highlight">GHL Communities</div>
+    <div class="tool-chip">Zapier</div>
+    <div class="tool-chip">Make (Integromat)</div>
+    <div class="tool-chip">Stripe</div>
+    <div class="tool-chip">Calendly</div>
+    <div class="tool-chip">Google Workspace</div>
+    <div class="tool-chip">Zoom</div>
+    <div class="tool-chip">Slack</div>
+    <div class="tool-chip">Notion</div>
+    <div class="tool-chip">Trello</div>
+    <div class="tool-chip">ClickUp</div>
+    <div class="tool-chip">Mailchimp</div>
+    <div class="tool-chip">ActiveCampaign</div>
+    <div class="tool-chip">Kajabi</div>
+    <div class="tool-chip">Teachable</div>
+    <div class="tool-chip">WordPress</div>
+  </div>
+</section>
+
+<!-- PAGE 12: ABOUT -->
+<section id="about">
+  <div class="about-photo-area">
+    <div class="about-photo-frame">
+      <div class="about-photo-placeholder">👤</div>
+      <div class="about-photo-caption">Replace with your photo</div>
+    </div>
+    <div class="about-tag">GHL Specialist</div>
+    <p class="about-photo-note">Tip: use a clean, professional headshot</p>
+  </div>
+  <div class="about-content">
+    <div class="section-eyebrow">About me</div>
+    <h2 class="about-name">Hi, I'm Elpha.</h2>
+    <div class="about-role">GHL Automation Specialist · Agency Delivery Partner</div>
+    <div class="about-bio">
+      <p>I'm a GoHighLevel specialist who partners with <strong>marketing agencies</strong> to build and manage the backend systems their clients rely on — so agencies can scale without their team getting buried in delivery work.</p>
+      <p>I build custom GHL systems that <strong>streamline client management, nurture leads, and boost conversions</strong> — ensuring every sub-account is clean, strategic, and running smoothly even when you're offline.</p>
+      <p>Whether your agency is onboarding a new client, scaling an existing account, or needs someone to own ongoing GHL maintenance, I create <strong>clear, strategic workflows</strong> tailored to each client's programs, funnels, and goals — giving you the freedom to focus on growth, not tech.</p>
+    </div>
+    <div class="about-timezone">
+      <div class="about-timezone-label">Timezone availability</div>
+      <div class="about-timezone-text">US · UK · Australian timezones — based in the Philippines 🇵🇭</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 13: TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-eyebrow">Client feedback</div>
+  <h2 class="section-headline" style="margin-bottom:3rem;">What my clients are saying.</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+      <p class="testimonial-quote">"Add your client testimonial here. Describe the specific result they achieved — more leads, time saved, systems built."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AB</div>
+        <div>
+          <div class="testimonial-name">Client Name</div>
+          <div class="testimonial-role">Role · Company or Agency</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+      <p class="testimonial-quote">"Add your second client testimonial here. Specific outcomes and concrete results always work best."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">CD</div>
+        <div>
+          <div class="testimonial-name">Client Name</div>
+          <div class="testimonial-role">Role · Company or Agency</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+      <p class="testimonial-quote">"Add your third client testimonial here. Focus on reliability, communication quality, and delivery."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">EF</div>
+        <div>
+          <div class="testimonial-name">Client Name</div>
+          <div class="testimonial-role">Role · Company or Agency</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="testimonials-note">Replace placeholder testimonials with real client feedback for maximum credibility.</p>
+</section>
+
+<!-- PAGE 14: CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-eyebrow">Get in touch</div>
+    <h2 class="contact-headline">Let's talk about your agency's GHL needs.</h2>
+    <p class="contact-sub">If your agency is growing and you need a dedicated GHL person on your team — without the overhead of a full-time hire — I'd love to connect.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">your@email.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">💼</div>
+        <div>
+          <div class="contact-item-label">OnlineJobs.ph</div>
+          <div class="contact-item-value">onlinejobs.ph/your-profile</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🔗</div>
+        <div>
+          <div class="contact-item-label">Upwork</div>
+          <div class="contact-item-value">upwork.com/fl/your-profile</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌏</div>
+        <div>
+          <div class="contact-item-label">Availability</div>
+          <div class="contact-item-value">US · UK · AU Timezones</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="contact-card">
+      <div>
+        <div class="contact-card-title">Book a Discovery Call</div>
+        <div class="contact-card-sub">Tell me about your agency and I'll reach out within 24 hours to schedule a call.</div>
+      </div>
+      <div class="contact-field">
+        <label>Your name</label>
+        <input type="text" placeholder="Jane Smith">
+      </div>
+      <div class="contact-field">
+        <label>Agency / Company</label>
+        <input type="text" placeholder="Your agency name">
+      </div>
+      <div class="contact-field">
+        <label>Email address</label>
+        <input type="email" placeholder="jane@youragency.com">
+      </div>
+      <div class="contact-field">
+        <label>What do you need help with?</label>
+        <select>
+          <option value="">Select an option</option>
+          <option>Monthly GHL retainer</option>
+          <option>White-label delivery partner</option>
+          <option>One-time project / build</option>
+          <option>Not sure yet — let's talk</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label>Anything else?</label>
+        <textarea rows="3" placeholder="Brief overview of your agency's needs..."></textarea>
+      </div>
+      <button class="contact-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Elpha</div>
+  <div class="footer-text">GHL Specialist · Agency Delivery Partner · Available US, UK & AU Timezones</div>
+  <div class="footer-links">
+    <a href="#hero">Top</a>
+    <a href="#services">Services</a>
+    <a href="#work">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
